@@ -1,3 +1,5 @@
+> **Multi-effect branch:** See [AFX 3.0 setup and build instructions](afx3/README.md). The original Studio Voice project is preserved below and on main.
+
 # NV Studio Voice VST3
 
 **Status: experimental GPU VST3 alongside the default dry prototype.** Native Windows editor on voice_live. No standalone app.

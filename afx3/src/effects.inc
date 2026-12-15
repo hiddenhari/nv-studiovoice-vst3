@@ -1,0 +1,13 @@
+// Stable slot, display name, SDK selector, denoiser version, mic profile, lookahead frames
+FX(0, "Studio Voice LL", "studio_voice_low_latency", 0, -1, 7)
+FX(1, "Noise Removal", "denoiser", 1, -1, 0)
+FX(2, "Noise Removal v2", "denoiser", 2, -1, 0)
+FX(3, "Room Echo Removal", "dereverb", 0, -1, 0)
+FX(4, "Echo + Noise Removal", "dereverb_denoiser", 0, -1, 0)
+FX(5, "Speaker Focus", "speaker_focus", 0, -1, 0)
+FX(6, "Studio Voice Bright", "studio_voice_low_latency", 0, 0, 7)
+FX(7, "Studio Voice Vibrant", "studio_voice_low_latency", 0, 1, 7)
+FX(8, "Studio Voice Flat", "studio_voice_low_latency", 0, 2, 7)
+FX(9, "Studio Voice Full", "studio_voice_low_latency", 0, 3, 7)
+FX(10, "Studio Voice Thin", "studio_voice_low_latency", 0, 4, 7)
+FX(11, "Studio Voice Warm", "studio_voice_low_latency", 0, 5, 7)
