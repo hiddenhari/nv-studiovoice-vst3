@@ -1,0 +1,5 @@
+/downloads/
+/external/
+/build*/
+/SDK-downloads.csv
+*.wav

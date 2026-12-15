@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Voice • Compare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101316;color:#f6fafc;font:15px system-ui;display:grid;place-items:center;min-height:100vh}
+main{width:min(92vw,470px);background:#1b2025;padding:26px;border:1px solid #394048;border-radius:18px;box-shadow:0 12px 50px #0004}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{letter-spacing:.15em;font:bold 12px monospace;color:#89e3c3}
+h1{font-size:26px;letter-spacing:-.04em;margin:22px 0 16px}
+button{cursor:pointer;color:inherit;background:#30373e;border:none;padding:12px;border-radius:9px;font:600 14px system-ui;flex:1}
+button[aria-pressed=true],#play{background:#8aead0;color:#11241f}
+input{width:100%;accent-color:#8aead0;margin:26px 0 12px}
+footer,small{color:#b7c1ca;font:12px monospace}footer{border-top:1px solid #384048;margin-top:24px;padding-top:14px}
+time{font:14px monospace;margin-left:auto}#play,#stop{flex:0 0 77px}
+</style>
+<main>
+<header>STUDIO VOICE <small>LOCAL REPLAY</small></header>
+<h1>Compare recording</h1>
+<section><button id="dry" aria-pressed="true">A · Input</button><button id="wet" aria-pressed="false">B · Enhanced</button></section>
+<input type="range" id="seek" min="0" value="0" step=".01" aria-label="Playback position">
+<section><button id="play">Play</button><button id="stop">Stop</button><time></time></section>
+<footer><span>48 kHz · Mono</span><span>Aligned by OFFSET_MS ms</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), seek=el('seek'), play=el('play');
+const audio=new Audio('data:audio/wav;base64,PAIR_DATA');
+let ctx, gains, selected=0;
+function select(n){
+  selected=n;
+  ['dry','wet'].forEach((id,i)=>{
+    el(id).setAttribute('aria-pressed',String(n===i));
+    if(gains) gains[i].gain.setTargetAtTime(+(i===n),ctx.currentTime,.004);
+  });
+}
+function init(){
+  ctx=new AudioContext();
+  const split=ctx.createChannelSplitter(2);
+  ctx.createMediaElementSource(audio).connect(split);
+  gains=[0,1].map(i=>{
+    const g=ctx.createGain();
+    g.gain.value=+(selected===i);
+    split.connect(g,i);g.connect(ctx.destination);
+    return g;
+  });
+}
+el('dry').onclick=()=>select(0);
+el('wet').onclick=()=>select(1);
+play.onclick=async()=>{
+  try{
+    if(!ctx)init();
+    if(audio.paused){await ctx.resume();await audio.play()}else audio.pause();
+  }catch(e){document.querySelector('time').textContent='Replay unavailable'}
+};
+el('stop').onclick=()=>{audio.pause();audio.currentTime=0};
+seek.oninput=()=>audio.currentTime=Number(seek.value);
+audio.onplay=()=>play.textContent='Pause';
+audio.onpause=()=>play.textContent='Play';
+audio.onloadedmetadata=audio.ontimeupdate=()=>{
+  seek.max=audio.duration;seek.value=audio.currentTime;
+  document.querySelector('time').textContent=audio.currentTime.toFixed(1)+' / '+audio.duration.toFixed(1)+' s';
+};
+</script></html>
